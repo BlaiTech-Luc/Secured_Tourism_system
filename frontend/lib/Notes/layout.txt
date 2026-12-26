@@ -2,3 +2,10 @@ ________Learning How to Organize flutter programs to obtain a good and better fl
 
 
 Note that everything in flutter is a widget.
+
+***Buttons in flutter
+-flutter suppoorts the following buttons and themes
+1)-ElevatedButton that is completed with the theme ElevatedThemeButton
+2)-OutlinedButton: This buttons details medium-size emphasis with a border forssecondary actions
+3)-TextButtons are used with TextStyle and TextButtonsTheme. Provides low emphasis without a box or shadow
+4)-FloatingActionButton / SegmentedButton: Specia;ized controls for a primary screen actions or multi option selection
