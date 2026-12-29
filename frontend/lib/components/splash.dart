@@ -1,52 +1,58 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import 'home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({super.key});
+
   @override
-  _SplashScreenState createState() => _SplashScreenState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
+
 class _SplashScreenState extends State<SplashScreen> {
+  Timer? _timer;
+
   @override
   void initState() {
     super.initState();
-    // Delay before navigating to the next screen
-    Timer(const Duration(seconds: 10), () {
+    _timer = Timer(const Duration(seconds: 3), () {
+      if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const HomeScreen()),
       );
     });
   }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       backgroundColor: Colors.white,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              'gabbageFolder/blshoplogo-bg.PNG',
-              width: 150,
-              height: 150,
-            ),
-            const SizedBox(height: 20),
-            const Text(
+            Icon(Icons.travel_explore, size: 96, color: Colors.blue),
+            SizedBox(height: 20),
+            Text(
               'TourMe',
               style: TextStyle(
-                fontSize: 24,
+                fontSize: 28,
                 fontWeight: FontWeight.bold,
                 color: Colors.blue,
               ),
             ),
-            const Text(
+            SizedBox(height: 8),
+            Text(
               'Smart Touring in Confidence',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-                color: Colors.blue,
-              ),
+              style: TextStyle(fontSize: 15, color: Colors.blue),
             ),
           ],
         ),
@@ -54,4 +60,3 @@ class _SplashScreenState extends State<SplashScreen> {
     );
   }
 }
-
