@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'components/intro_screen.dart';
 import 'components/splash.dart';
 
 void main() {
@@ -18,7 +18,16 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      home: const SplashScreen(),
+      home: Builder(
+        builder: (context) => SplashScreen(
+          onContinue: () {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const IntroScreen()),
+            );
+          },
+        ),
+      ),
     );
   }
 }
+

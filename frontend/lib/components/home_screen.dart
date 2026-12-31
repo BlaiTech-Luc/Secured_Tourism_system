@@ -48,7 +48,7 @@ class HomeScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16, color: Colors.grey),
               ),
-              const SizedBox(height: 320),
+              const SizedBox(height: 250),
               ElevatedButton.icon(
                 onPressed: () => _openAdvantages(context),
                 label: const Text('Get Started'),
